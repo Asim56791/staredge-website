@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #F5F3ED;
+  --bg-ivory-soft: #ECE9E0;
+  --bg-forest: #263027;
+  --bg-forest-deep: #1D251E;
+  --bg-charcoal: #171917;
+  --ink-charcoal: #171917;
+  --ink-muted: #525752;
+  --ink-ivory: #F5F3ED;
+  --ink-ivory-muted: #C7C5BC;
+  --accent-vermilion: #C84326;
+  --accent-vermilion-dark: #A63218;
+  --accent-crimson: #9E1B16;
+  --border-ivory: rgba(23, 25, 23, 0.12);
+  --border-forest: rgba(245, 243, 237, 0.14);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif-alt: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ivory);
+    color: var(--ink-charcoal);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-ivory);
+    color: var(--ink-charcoal);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-alt {
+  font-family: var(--font-serif-alt);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Custom architectural cursor hidden default on fine pointers when active */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Accessible focus indicator */
+:focus-visible {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 3px;
+}
+
+/* Architectural hairline blueprint grid background texture */
+.bg-arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(23, 25, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 25, 23, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(245, 243, 237, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 237, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Native <dialog> modal scroll-lock & backdrop per modern-web-guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(23, 25, 23, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+dialog.drawer-dialog {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+}
+
+dialog.drawer-dialog::backdrop {
+  background-color: rgba(23, 25, 23, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+/* Progressive enhancement scroll-driven subtle depth reveal */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-image-scale {
+      animation: image-depth-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    @keyframes image-depth-reveal {
+      from {
+        transform: scale(1.06);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+  }
+}
+
+/* Post-interaction form validation (:user-invalid / :user-valid) */
+.studio-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #B91C1C;
+  background-color: rgba(185, 28, 28, 0.04);
+}
+
+.studio-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #263027;
+}
+
+.studio-input:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: flex;
+}
+
+.field-error-msg {
+  display: none;
+}
+
+/* Visually hidden utility for screen-reader live regions */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Hide scrollbars cleanly where horizontal strip is scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
