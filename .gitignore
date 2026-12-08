@@ -1,2 +1,14 @@
+# Dependencies
+node_modules/
 
+# Build outputs
+dist/
+*.tsbuildinfo
+
+# Local & environment files
+.env
+.env.*
+.vercel
+
+# Large source PDF
 STAREDGE PROFILE.pdf
